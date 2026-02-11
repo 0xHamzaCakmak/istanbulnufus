@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahalle Bazlı İş Geliştirme Planı - Yetiş+ Çarşı</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .hero-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            color: white;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mahalle-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+        
+        .mahalle-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .mahalle-card.yuksek-yogunluk {
+            border-left-color: #dc3545;
+            background: rgba(220, 53, 69, 0.05);
+        }
+        
+        .mahalle-card.orta-yogunluk {
+            border-left-color: #ffc107;
+            background: rgba(255, 193, 7, 0.05);
+        }
+        
+        .mahalle-card.dusuk-yogunluk {
+            border-left-color: #28a745;
+            background: rgba(40, 167, 69, 0.05);
+        }
+        
+        .btn-back {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .stat-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+        
+        .badge-yuksek {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+        
+        .badge-orta {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+        
+        .badge-dusuk {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+        
+        .filter-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-custom {
+            height: 8px;
+            border-radius: 10px;
+            background: rgba(102, 126, 234, 0.2);
+        }
+        
+        .progress-custom .progress-bar {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-arrow-left me-2"></i>Geri Dön
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Ana Sayfa</a>
+                <a class="nav-link" href="business-plan.html">İş Planı</a>
+                <a class="nav-link" href="pendik.html">Pendik</a>
+                <a class="nav-link" href="kartal.html">Kartal</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-map-marked-alt me-3"></i>Mahalle Bazlı İş Geliştirme
+            </h1>
+            <p class="lead mb-4">Yetiş+ Çarşı - Pendik ve Kartal Mahalle Detayları</p>
+            <a href="business-plan.html" class="btn btn-back">
+                <i class="fas fa-chart-line me-2"></i>İş Planına Dön
+            </a>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h4 class="mb-3">
+                <i class="fas fa-filter me-2"></i>Filtreleme Seçenekleri
+            </h4>
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="form-label">İlçe Seçin</label>
+                    <select class="form-select" id="ilceFilter">
+                        <option value="tumu">Tümü</option>
+                        <option value="pendik">Pendik</option>
+                        <option value="kartal">Kartal</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Yoğunluk Seviyesi</label>
+                    <select class="form-select" id="yogunlukFilter">
+                        <option value="tumu">Tümü</option>
+                        <option value="yuksek">Yüksek Yoğunluk</option>
+                        <option value="orta">Orta Yoğunluk</option>
+                        <option value="dusuk">Düşük Yoğunluk</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Öncelik Sırası</label>
+                    <select class="form-select" id="oncelikFilter">
+                        <option value="tumu">Tümü</option>
+                        <option value="1-5">1-5 (Yüksek Öncelik)</option>
+                        <option value="6-12">6-12 (Orta Öncelik)</option>
+                        <option value="13-24">13-24 (Düşük Öncelik)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Saha Personeli</label>
+                    <select class="form-select" id="sahaFilter">
+                        <option value="tumu">Tümü</option>
+                        <option value="pendik-saha-1">Pendik Saha 1</option>
+                        <option value="pendik-saha-2">Pendik Saha 2</option>
+                        <option value="kartal-saha-1">Kartal Saha 1</option>
+                        <option value="kartal-saha-2">Kartal Saha 2</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-chart-pie me-2"></i>Özet İstatistikler
+            </h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <div class="stat-badge badge-yuksek">Yüksek Yoğunluk</div>
+                        <h4 class="mt-2">12 Mahalle</h4>
+                        <p class="text-muted">Toplam İş Yeri: 18.430</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <div class="stat-badge badge-orta">Orta Yoğunluk</div>
+                        <h4 class="mt-2">12 Mahalle</h4>
+                        <p class="text-muted">Toplam İş Yeri: 11.850</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <div class="stat-badge badge-dusuk">Düşük Yoğunluk</div>
+                        <h4 class="mt-2">21 Mahalle</h4>
+                        <p class="text-muted">Toplam İş Yeri: 9.720</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <div class="stat-badge" style="background: rgba(102, 126, 234, 0.1); color: #667eea; border: 1px solid #667eea;">Toplam</div>
+                        <h4 class="mt-2">45 Mahalle</h4>
+                        <p class="text-muted">Toplam İş Yeri: 40.000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mahalle Listesi -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-list me-2"></i>Mahalle Detayları
+            </h3>
+            <div id="mahalleListesi">
+                <!-- Mahalle kartları JavaScript ile doldurulacak -->
+            </div>
+        </div>
+
+        <!-- Saha Personeli Görev Dağılımı -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-users-cog me-2"></i>Saha Personeli Görev Dağılımı
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mahalle-card">
+                        <h5><i class="fas fa-map-marker-alt text-primary me-2"></i>Pendik Saha 1</h5>
+                        <p><strong>Bölge:</strong> Pendik Merkez, Kurtköy, Yenişehir</p>
+                        <p><strong>Mahalle Sayısı:</strong> 12 mahalle</p>
+                        <p><strong>Toplam İş Yeri:</strong> 15.200</p>
+                        <div class="progress progress-custom mt-2">
+                            <div class="progress-bar" style="width: 38%"></div>
+                        </div>
+                        <small class="text-muted">Toplam iş yerinin %38'i</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mahalle-card">
+                        <h5><i class="fas fa-map-marker-alt text-success me-2"></i>Pendik Saha 2</h5>
+                        <p><strong>Bölge:</strong> Pendik Sanayi, Kaynarca, Velibaba</p>
+                        <p><strong>Mahalle Sayısı:</strong> 13 mahalle</p>
+                        <p><strong>Toplam İş Yeri:</strong> 12.800</p>
+                        <div class="progress progress-custom mt-2">
+                            <div class="progress-bar" style="width: 32%"></div>
+                        </div>
+                        <small class="text-muted">Toplam iş yerinin %32'i</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mahalle-card">
+                        <h5><i class="fas fa-map-marker-alt text-warning me-2"></i>Kartal Saha 1</h5>
+                        <p><strong>Bölge:</strong> Kartal Merkez, Hürriyet, Cumhuriyet</p>
+                        <p><strong>Mahalle Sayısı:</strong> 10 mahalle</p>
+                        <p><strong>Toplam İş Yeri:</strong> 6.200</p>
+                        <div class="progress progress-custom mt-2">
+                            <div class="progress-bar" style="width: 15.5%"></div>
+                        </div>
+                        <small class="text-muted">Toplam iş yerinin %15.5'i</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mahalle-card">
+                        <h5><i class="fas fa-map-marker-alt text-info me-2"></i>Kartal Saha 2</h5>
+                        <p><strong>Bölge:</strong> Kartal Sahil, Soğanlık, Yakacık</p>
+                        <p><strong>Mahalle Sayısı:</strong> 10 mahalle</p>
+                        <p><strong>Toplam İş Yeri:</strong> 5.800</p>
+                        <div class="progress progress-custom mt-2">
+                            <div class="progress-bar" style="width: 14.5%"></div>
+                        </div>
+                        <small class="text-muted">Toplam iş yerinin %14.5'i</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="business-data.js"></script>
+    <script>
+        // Mahalle kartlarını oluştur
+        function createMahalleCards() {
+            const container = document.getElementById('mahalleListesi');
+            const mahalleData = window.businessData.mahalleIsYeriYogunlugu;
+            
+            // Mahalleleri öncelik sırasına göre sırala
+            const sortedMahalleler = Object.entries(mahalleData).sort((a, b) => a[1].oncelik - b[1].oncelik);
+            
+            sortedMahalleler.forEach(([mahalleAdi, data]) => {
+                const yogunlukClass = data.yogunluk === 'Yüksek' ? 'yuksek-yogunluk' : 
+                                    data.yogunluk === 'Orta' ? 'orta-yogunluk' : 'dusuk-yogunluk';
+                
+                const badgeClass = data.yogunluk === 'Yüksek' ? 'badge-yuksek' : 
+                                 data.yogunluk === 'Orta' ? 'badge-orta' : 'badge-dusuk';
+                
+                const card = `
+                    <div class="mahalle-card ${yogunlukClass}" data-mahalle="${mahalleAdi}" data-yogunluk="${data.yogunluk.toLowerCase()}" data-oncelik="${data.oncelik}">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6 class="text-primary">
+                                    <i class="fas fa-map-marker-alt me-2"></i>${mahalleAdi}
+                                </h6>
+                                <div class="stat-badge ${badgeClass}">${data.yogunluk} Yoğunluk</div>
+                                <div class="stat-badge" style="background: rgba(102, 126, 234, 0.1); color: #667eea; border: 1px solid #667eea;">Öncelik: ${data.oncelik}</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h5 class="text-success">${data.isYeriSayisi.toLocaleString('tr-TR')}</h5>
+                                    <p class="text-muted">İş Yeri Sayısı</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h5 class="text-warning">${Math.ceil(data.isYeriSayisi * 0.25)}</h5>
+                                    <p class="text-muted">Hedef Kayıt (%25)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress progress-custom">
+                                <div class="progress-bar" style="width: ${(data.isYeriSayisi / 2800) * 100}%"></div>
+                            </div>
+                            <small class="text-muted">Yoğunluk oranı (Pendik Merkez'e göre)</small>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // Filtreleme fonksiyonları
+        function filterMahalleler() {
+            const ilceFilter = document.getElementById('ilceFilter').value;
+            const yogunlukFilter = document.getElementById('yogunlukFilter').value;
+            const oncelikFilter = document.getElementById('oncelikFilter').value;
+            const sahaFilter = document.getElementById('sahaFilter').value;
+            
+            const cards = document.querySelectorAll('.mahalle-card');
+            
+            cards.forEach(card => {
+                let show = true;
+                
+                // İlçe filtresi
+                if (ilceFilter !== 'tumu') {
+                    const mahalleAdi = card.dataset.mahalle;
+                    if (ilceFilter === 'pendik' && !mahalleAdi.includes('Pendik') && !mahalleAdi.includes('Kurtköy') && !mahalleAdi.includes('Yenişehir') && !mahalleAdi.includes('Fatih') && !mahalleAdi.includes('Ertuğrul Gazi') && !mahalleAdi.includes('Güzelyalı') && !mahalleAdi.includes('Fevzi Çakmak') && !mahalleAdi.includes('Güllübağlar') && !mahalleAdi.includes('Batı') && !mahalleAdi.includes('Doğu') && !mahalleAdi.includes('Yenişehir Merkez') && !mahalleAdi.includes('Ahmet Yesevi') && !mahalleAdi.includes('Velibaba') && !mahalleAdi.includes('Dumlupınar') && !mahalleAdi.includes('Orhangazi') && !mahalleAdi.includes('Sülüntepe') && !mahalleAdi.includes('Sapanbağları') && !mahalleAdi.includes('Yayalar') && !mahalleAdi.includes('Çınardere') && !mahalleAdi.includes('Harmandere') && !mahalleAdi.includes('Ramazanoğlu') && !mahalleAdi.includes('Sanayi')) {
+                        show = false;
+                    }
+                    if (ilceFilter === 'kartal' && !mahalleAdi.includes('Kartal') && !mahalleAdi.includes('Hürriyet') && !mahalleAdi.includes('Cumhuriyet') && !mahalleAdi.includes('Cevizli') && !mahalleAdi.includes('Esentepe') && !mahalleAdi.includes('Çavuşoğlu') && !mahalleAdi.includes('Karlık') && !mahalleAdi.includes('Topselvi') && !mahalleAdi.includes('Uğur Mumcu') && !mahalleAdi.includes('Soğanlık') && !mahalleAdi.includes('Yakacık') && !mahalleAdi.includes('Atalar') && !mahalleAdi.includes('Gümüşpınar') && !mahalleAdi.includes('Yalı') && !mahalleAdi.includes('Orhantepe') && !mahalleAdi.includes('Petrol-İş') && !mahalleAdi.includes('Yunus') && !mahalleAdi.includes('Yukarı')) {
+                        show = false;
+                    }
+                }
+                
+                // Yoğunluk filtresi
+                if (yogunlukFilter !== 'tumu') {
+                    const yogunluk = card.dataset.yogunluk;
+                    if (yogunlukFilter !== yogunluk) {
+                        show = false;
+                    }
+                }
+                
+                // Öncelik filtresi
+                if (oncelikFilter !== 'tumu') {
+                    const oncelik = parseInt(card.dataset.oncelik);
+                    if (oncelikFilter === '1-5' && (oncelik < 1 || oncelik > 5)) show = false;
+                    if (oncelikFilter === '6-12' && (oncelik < 6 || oncelik > 12)) show = false;
+                    if (oncelikFilter === '13-24' && (oncelik < 13 || oncelik > 24)) show = false;
+                }
+                
+                card.style.display = show ? 'block' : 'none';
+            });
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            createMahalleCards();
+            
+            // Filtre event listeners
+            document.getElementById('ilceFilter').addEventListener('change', filterMahalleler);
+            document.getElementById('yogunlukFilter').addEventListener('change', filterMahalleler);
+            document.getElementById('oncelikFilter').addEventListener('change', filterMahalleler);
+            document.getElementById('sahaFilter').addEventListener('change', filterMahalleler);
+        });
+    </script>
+</body>
+</html> 

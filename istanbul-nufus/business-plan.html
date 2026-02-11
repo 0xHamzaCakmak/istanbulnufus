@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yetiş+ Çarşı İş Geliştirme Planı</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .hero-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            color: white;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .team-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-back {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar-custom {
+            height: 25px;
+            border-radius: 15px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+        
+        .table-custom {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .table-custom th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+        }
+        
+        .priority-high {
+            background: rgba(220, 53, 69, 0.1);
+            border-left-color: #dc3545;
+        }
+        
+        .priority-medium {
+            background: rgba(255, 193, 7, 0.1);
+            border-left-color: #ffc107;
+        }
+        
+        .priority-low {
+            background: rgba(40, 167, 69, 0.1);
+            border-left-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-arrow-left me-2"></i>Geri Dön
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Ana Sayfa</a>
+                <a class="nav-link" href="pendik.html">Pendik</a>
+                <a class="nav-link" href="kartal.html">Kartal</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-rocket me-3"></i>Yetiş+ Çarşı
+            </h1>
+            <p class="lead mb-4">Pendik-Kartal Bölge Bayiliği - 3 Aylık İş Geliştirme Planı</p>
+            <a href="index.html" class="btn btn-back">
+                <i class="fas fa-home me-2"></i>Ana Sayfaya Dön
+            </a>
+        </div>
+
+        <!-- Team Structure -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-users-cog me-2"></i>Saha Ekibi Yapısı
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="team-card">
+                        <h5><i class="fas fa-map-marker-alt text-primary me-2"></i>Pendik Saha 1</h5>
+                        <p><strong>Bölge:</strong> Pendik Merkez, Kurtköy, Yenişehir</p>
+                        <p><strong>Hedef Mahalleler:</strong> 12 mahalle</p>
+                        <p><strong>Günlük Ziyaret:</strong> 10-12 iş yeri</p>
+                        <p><strong>Haftalık Hedef:</strong> 5 üye iş yeri</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="team-card">
+                        <h5><i class="fas fa-map-marker-alt text-success me-2"></i>Pendik Saha 2</h5>
+                        <p><strong>Bölge:</strong> Pendik Sanayi, Kaynarca, Velibaba</p>
+                        <p><strong>Hedef Mahalleler:</strong> 13 mahalle</p>
+                        <p><strong>Günlük Ziyaret:</strong> 10-12 iş yeri</p>
+                        <p><strong>Haftalık Hedef:</strong> 5 üye iş yeri</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="team-card">
+                        <h5><i class="fas fa-map-marker-alt text-warning me-2"></i>Kartal Saha 1</h5>
+                        <p><strong>Bölge:</strong> Kartal Merkez, Hürriyet, Cumhuriyet</p>
+                        <p><strong>Hedef Mahalleler:</strong> 10 mahalle</p>
+                        <p><strong>Günlük Ziyaret:</strong> 10-12 iş yeri</p>
+                        <p><strong>Haftalık Hedef:</strong> 5 üye iş yeri</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="team-card">
+                        <h5><i class="fas fa-map-marker-alt text-info me-2"></i>Kartal Saha 2</h5>
+                        <p><strong>Bölge:</strong> Kartal Sahil, Soğanlık, Yakacık</p>
+                        <p><strong>Hedef Mahalleler:</strong> 10 mahalle</p>
+                        <p><strong>Günlük Ziyaret:</strong> 10-12 iş yeri</p>
+                        <p><strong>Haftalık Hedef:</strong> 5 üye iş yeri</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="mahalle-plan.html" class="btn btn-back">
+                    <i class="fas fa-map-marked-alt me-2"></i>Mahalle Bazlı Detaylı Plan
+                </a>
+            </div>
+        </div>
+
+        <!-- 3 Month Timeline -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-calendar-alt me-2"></i>3 Aylık Yol Haritası
+            </h3>
+            
+            <div class="timeline">
+                <!-- Temmuz 2. Hafta -->
+                <div class="timeline-item priority-high">
+                    <h6><i class="fas fa-calendar-week text-primary me-2"></i>Temmuz 2. Hafta (8-14 Temmuz)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Pendik Merkez, Kurtköy</p>
+                            <p><strong>Pendik Saha 2:</strong> Pendik Sanayi, Kaynarca</p>
+                            <p><strong>Kartal Saha 1:</strong> Kartal Merkez, Hürriyet</p>
+                            <p><strong>Kartal Saha 2:</strong> Kartal Sahil, Soğanlık</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 200 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 50 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Ticaret yoğun bölgeler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temmuz 3. Hafta -->
+                <div class="timeline-item priority-high">
+                    <h6><i class="fas fa-calendar-week text-primary me-2"></i>Temmuz 3. Hafta (15-21 Temmuz)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Yenişehir, Fatih</p>
+                            <p><strong>Pendik Saha 2:</strong> Velibaba, Dumlupınar</p>
+                            <p><strong>Kartal Saha 1:</strong> Cumhuriyet, Kartal</p>
+                            <p><strong>Kartal Saha 2:</strong> Yakacık, Atalar</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 200 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 20 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Orta yoğunluk bölgeler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temmuz 4. Hafta -->
+                <div class="timeline-item priority-medium">
+                    <h6><i class="fas fa-calendar-week text-primary me-2"></i>Temmuz 4. Hafta (22-28 Temmuz)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Ertuğrul Gazi, Güzelyalı</p>
+                            <p><strong>Pendik Saha 2:</strong> Orhangazi, Sülüntepe</p>
+                            <p><strong>Kartal Saha 1:</strong> Cevizli, Esentepe</p>
+                            <p><strong>Kartal Saha 2:</strong> Gümüşpınar, Yalı</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 200 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 50 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Mahalle merkezleri</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ağustos 1. Hafta -->
+                <div class="timeline-item priority-medium">
+                    <h6><i class="fas fa-calendar-week text-success me-2"></i>Ağustos 1. Hafta (29 Temmuz-4 Ağustos)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Fevzi Çakmak, Güllübağlar</p>
+                            <p><strong>Pendik Saha 2:</strong> Sapanbağları, Yayalar</p>
+                            <p><strong>Kartal Saha 1:</strong> Çavuşoğlu, Karlık</p>
+                            <p><strong>Kartal Saha 2:</strong> Orhantepe, Petrol-İş</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 150 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 37 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Sanayi bölgeleri</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ağustos 2. Hafta -->
+                <div class="timeline-item priority-medium">
+                    <h6><i class="fas fa-calendar-week text-success me-2"></i>Ağustos 2. Hafta (5-11 Ağustos)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Batı, Doğu</p>
+                            <p><strong>Pendik Saha 2:</strong> Çınardere, Harmandere</p>
+                            <p><strong>Kartal Saha 1:</strong> Topselvi, Uğur Mumcu</p>
+                            <p><strong>Kartal Saha 2:</strong> Yunus, Yukarı</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 150 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 37 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Az yoğunluk bölgeler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ağustos 3. Hafta -->
+                <div class="timeline-item priority-low">
+                    <h6><i class="fas fa-calendar-week text-success me-2"></i>Ağustos 3. Hafta (12-18 Ağustos)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Yenişehir Merkez, Ahmet Yesevi</p>
+                            <p><strong>Pendik Saha 2:</strong> Ramazanoğlu, Sanayi</p>
+                            <p><strong>Kartal Saha 1:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Kartal Saha 2:</strong> Tüm mahalleler tekrar</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 150 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 37 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Tekrar ziyaretler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ağustos 4. Hafta -->
+                <div class="timeline-item priority-low">
+                    <h6><i class="fas fa-calendar-week text-success me-2"></i>Ağustos 4. Hafta (19-25 Ağustos)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Pendik Saha 2:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Kartal Saha 1:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Kartal Saha 2:</strong> Tüm mahalleler tekrar</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 150 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 37 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Tekrar ziyaretler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eylül 1. Hafta -->
+                <div class="timeline-item priority-low">
+                    <h6><i class="fas fa-calendar-week text-warning me-2"></i>Eylül 1. Hafta (26 Ağustos-1 Eylül)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Pendik Saha 2:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Kartal Saha 1:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Kartal Saha 2:</strong> Tüm mahalleler tekrar</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 150 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 37 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Son tekrar ziyaretler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eylül 2. Hafta -->
+                <div class="timeline-item priority-low">
+                    <h6><i class="fas fa-calendar-week text-warning me-2"></i>Eylül 2. Hafta (2-8 Eylül)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pendik Saha 1:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Pendik Saha 2:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Kartal Saha 1:</strong> Tüm mahalleler tekrar</p>
+                            <p><strong>Kartal Saha 2:</strong> Tüm mahalleler tekrar</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 150 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 37 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Son tekrar ziyaretler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eylül 3. Hafta -->
+                <div class="timeline-item priority-low">
+                    <h6><i class="fas fa-calendar-week text-warning me-2"></i>Eylül 3. Hafta (9-15 Eylül)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Tüm Ekipler:</strong> Konsolidasyon ve optimizasyon</p>
+                            <p><strong>Odak:</strong> Performans analizi ve iyileştirme</p>
+                            <p><strong>Hedef:</strong> Eksik bölgelerin tamamlanması</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 150 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 37 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Son optimizasyon</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eylül 4. Hafta -->
+                <div class="timeline-item priority-low">
+                    <h6><i class="fas fa-calendar-week text-warning me-2"></i>Eylül 4. Hafta (16-22 Eylül)</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Tüm Ekipler:</strong> Son optimizasyon ve raporlama</p>
+                            <p><strong>Odak:</strong> 3 aylık performans değerlendirmesi</p>
+                            <p><strong>Hedef:</strong> Gelecek dönem planlaması</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Hedef:</strong> 150 iş yeri ziyareti</p>
+                            <p><strong>Beklenen Kayıt:</strong> 37 üye iş yeri</p>
+                            <p><strong>Öncelik:</strong> Final raporlama</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div class="progress-section">
+            <h3 class="mb-4">
+                <i class="fas fa-chart-line me-2"></i>İlerleme Takibi ve Hedefler
+            </h3>
+            
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check fa-3x mb-3"></i>
+                        <div class="stat-number">12</div>
+                        <p>Hafta</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="fas fa-store fa-3x mb-3"></i>
+                        <div class="stat-number">1.200</div>
+                        <p>Toplam Ziyaret</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="fas fa-handshake fa-3x mb-3"></i>
+                        <div class="stat-number">1.500</div>
+                        <p>Hedef Kayıt</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="fas fa-percentage fa-3x mb-3"></i>
+                        <div class="stat-number">25%</div>
+                        <p>Başarı Oranı</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>Dönem</th>
+                            <th>Ziyaret Hedefi</th>
+                            <th>Kayıt Hedefi</th>
+                            <th>Dijital Üyelik</th>
+                            <th>Toplam Üye</th>
+                            <th>Gerçekleşen</th>
+                            <th>Başarı Oranı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Ay (Temmuz)</td>
+                            <td>600</td>
+                            <td>150</td>
+                            <td>-</td>
+                            <td>150</td>
+                            <td id="month1-progress">-</td>
+                            <td id="month1-rate">-</td>
+                        </tr>
+                        <tr>
+                            <td>2. Ay (Ağustos)</td>
+                            <td>600</td>
+                            <td>150</td>
+                            <td>50</td>
+                            <td>200</td>
+                            <td id="month2-progress">-</td>
+                            <td id="month2-rate">-</td>
+                        </tr>
+                        <tr>
+                            <td>3. Ay (Eylül)</td>
+                            <td>600</td>
+                            <td>150</td>
+                            <td>100</td>
+                            <td>250</td>
+                            <td id="month3-progress">-</td>
+                            <td id="month3-rate">-</td>
+                        </tr>
+                        <tr class="table-primary">
+                            <td><strong>TOPLAM</strong></td>
+                            <td><strong>1.800</strong></td>
+                            <td><strong>450</strong></td>
+                            <td><strong>150</strong></td>
+                            <td><strong>600</strong></td>
+                            <td id="total-progress">-</td>
+                            <td id="total-rate">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Digital Membership Section -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-globe me-2"></i>Dijital Ortamda Üye Olmak İsteyen İşyerleri
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="team-card">
+                        <h5><i class="fas fa-laptop text-primary me-2"></i>Dijital Üyelik Hedefleri</h5>
+                        <ul>
+                            <li><strong>Ağustos:</strong> 50 iş yeri (Web sitesi, sosyal medya, reklamlar)</li>
+                            <li><strong>Eylül:</strong> 100 iş yeri (Web sitesi, sosyal medya, reklamlar, referanslar)</li>
+                            <li><strong>Toplam:</strong> 150 dijital üye</li>
+                            <li><strong>Kaynak:</strong> Organik trafik ve pazarlama kampanyaları</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="team-card">
+                        <h5><i class="fas fa-chart-line text-success me-2"></i>Dijital Üyelik Avantajları</h5>
+                        <ul>
+                            <li><strong>Maliyet:</strong> Saha personeli maliyeti yok</li>
+                            <li><strong>Hız:</strong> Anında üyelik işlemi</li>
+                            <li><strong>Kapsam:</strong> Tüm Türkiye'den erişim</li>
+                            <li><strong>Ölçeklenebilirlik:</strong> Sınırsız büyüme potansiyeli</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-section">
+                <h5 class="mb-3">Dijital Üyelik Projeksiyonu</h5>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="stat-number text-primary">50</div>
+                            <p>Ağustos Hedefi</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="stat-number text-success">100</div>
+                            <p>Eylül Hedefi</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="stat-number text-warning">150</div>
+                            <p>Toplam Hedef</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courier Planning -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-motorcycle me-2"></i>Kurye İhtiyaç Planlaması
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="team-card">
+                        <h5><i class="fas fa-calculator text-primary me-2"></i>Hesaplama Parametreleri</h5>
+                        <ul>
+                            <li><strong>Günlük Kurye Kapasitesi:</strong> 35-40 paket</li>
+                            <li><strong>Haftalık Çalışma:</strong> 6 gün</li>
+                            <li><strong>Aylık Çalışma:</strong> 24 gün</li>
+                            <li><strong>Ortalama Sipariş:</strong> 3. ay sonunda günde 1.200 sipariş</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="team-card">
+                        <h5><i class="fas fa-chart-bar text-success me-2"></i>Kurye İhtiyaç Projeksiyonu</h5>
+                        <ul>
+                            <li><strong>1. Ay Sonu:</strong> 5 kurye (günde 200 sipariş)</li>
+                            <li><strong>2. Ay Sonu:</strong> 10 kurye (günde 600 sipariş)</li>
+                            <li><strong>3. Ay Sonu:</strong> 15 kurye (günde 1.200 sipariş)</li>
+                            <li><strong>Yedek Kapasite:</strong> %20 ek kurye</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-section">
+                <h5 class="mb-3">Kurye İhtiyaç Grafiği</h5>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="stat-number text-primary">5</div>
+                            <p>1. Ay Kurye</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="stat-number text-success">10</div>
+                            <p>2. Ay Kurye</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="stat-number text-warning">15</div>
+                            <p>3. Ay Kurye</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue Projection -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-money-bill-wave me-2"></i>Gelir Projeksiyonu
+            </h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-store fa-3x mb-3"></i>
+                        <div class="stat-number">1.500</div>
+                        <p>Üye İş Yeri</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                        <div class="stat-number">1.200</div>
+                        <p>Günlük Sipariş</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <i class="fas fa-percentage fa-3x mb-3"></i>
+                        <div class="stat-number">15%</div>
+                        <p>Ortalama Komisyon</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <h5><i class="fas fa-chart-line text-primary me-2"></i>Aylık Gelir Projeksiyonu</h5>
+                <div class="row">
+                    <div class="col-md-4">
+                        <p><strong>1. Ay:</strong> ₺168.750 (750 iş yeri x 50 sipariş x ₺30 ortalama x %15)</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><strong>2. Ay:</strong> ₺506.250 (1.125 iş yeri x 100 sipariş x ₺30 ortalama x %15)</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><strong>3. Ay:</strong> ₺1.350.000 (1.500 iş yeri x 200 sipariş x ₺30 ortalama x %15)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="business-data.js"></script>
+    <script>
+        // İlerleme takibi için örnek veriler
+        document.addEventListener('DOMContentLoaded', function() {
+            // Örnek ilerleme verileri (gerçek uygulamada API'den gelecek)
+            const progressData = {
+                month1: { visits: 580, registrations: 145, digital: 0 },
+                month2: { visits: 580, registrations: 145, digital: 45 },
+                month3: { visits: 580, registrations: 145, digital: 95 }
+            };
+
+            // Tabloyu güncelle
+            document.getElementById('month1-progress').textContent = `${progressData.month1.visits} / ${progressData.month1.registrations}`;
+            document.getElementById('month1-rate').textContent = `${((progressData.month1.registrations / 150) * 100).toFixed(1)}%`;
+
+            document.getElementById('month2-progress').textContent = `${progressData.month2.visits} / ${progressData.month2.registrations}`;
+            document.getElementById('month2-rate').textContent = `${((progressData.month2.registrations / 150) * 100).toFixed(1)}%`;
+
+            document.getElementById('month3-progress').textContent = `${progressData.month3.visits} / ${progressData.month3.registrations}`;
+            document.getElementById('month3-rate').textContent = `${((progressData.month3.registrations / 150) * 100).toFixed(1)}%`;
+
+            const totalVisits = progressData.month1.visits + progressData.month2.visits + progressData.month3.visits;
+            const totalRegistrations = progressData.month1.registrations + progressData.month2.registrations + progressData.month3.registrations;
+            const totalDigital = progressData.month1.digital + progressData.month2.digital + progressData.month3.digital;
+
+            document.getElementById('total-progress').textContent = `${totalVisits} / ${totalRegistrations + totalDigital}`;
+            document.getElementById('total-rate').textContent = `${(((totalRegistrations + totalDigital) / 600) * 100).toFixed(1)}%`;
+        });
+    </script>
+</body>
+</html> 

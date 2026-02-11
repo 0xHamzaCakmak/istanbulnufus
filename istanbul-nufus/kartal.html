@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartal - İstanbul Nüfus Projesi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .hero-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            color: white;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-back {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .chart-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .info-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item h6 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .info-item ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info-item li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-item li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-arrow-left me-2"></i>Geri Dön
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Ana Sayfa</a>
+                <a class="nav-link" href="pendik.html">Pendik</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-industry me-3"></i>Kartal
+            </h1>
+            <p class="lead mb-4">İstanbul'un köklü ilçesi - Tarih, Kültür ve Modern Gelişim</p>
+            <a href="index.html" class="btn btn-back">
+                <i class="fas fa-home me-2"></i>Ana Sayfaya Dön
+            </a>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="fas fa-users fa-3x mb-3"></i>
+                    <div class="stat-number" id="totalPopulation">461.155</div>
+                    <p>Toplam Nüfus</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="fas fa-male fa-3x mb-3"></i>
+                    <div class="stat-number" id="malePopulation">230.000</div>
+                    <p>Erkek Nüfusu</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="fas fa-female fa-3x mb-3"></i>
+                    <div class="stat-number" id="femalePopulation">231.155</div>
+                    <p>Kadın Nüfusu</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="fas fa-map fa-3x mb-3"></i>
+                    <div class="stat-number">147.5</div>
+                    <p>Yüzölçümü (km²)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commercial Statistics Section -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-store me-2"></i>Ticari Faaliyet İstatistikleri
+            </h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="fas fa-building fa-3x mb-3"></i>
+                        <div class="stat-number">6.850</div>
+                        <p>Toplam İş Yeri</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                        <div class="stat-number">2.650</div>
+                        <p>Perakende Ticaret</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="fas fa-industry fa-3x mb-3"></i>
+                        <div class="stat-number">1.450</div>
+                        <p>Sanayi İşletmesi</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="fas fa-utensils fa-3x mb-3"></i>
+                        <div class="stat-number">950</div>
+                        <p>Gıda İşletmesi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Information -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-info-circle me-2"></i>Kartal Hakkında Detaylı Bilgiler
+            </h3>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <h6><i class="fas fa-chart-bar me-2"></i>Demografik Bilgiler</h6>
+                    <ul>
+                        <li><strong>Nüfus Yoğunluğu:</strong> 3.126 kişi/km²</li>
+                        <li><strong>Mahalle Sayısı:</strong> 20 mahalle</li>
+                        <li><strong>Kuruluş Yılı:</strong> 1947</li>
+                        <li><strong>İlçe Merkezi:</strong> Kartal Merkez</li>
+                    </ul>
+                </div>
+                
+                <div class="info-item">
+                    <h6><i class="fas fa-star me-2"></i>Öne Çıkan Özellikler</h6>
+                    <ul>
+                        <li><i class="fas fa-umbrella-beach text-primary me-2"></i>Kartal Sahil</li>
+                        <li><i class="fas fa-map-marker-alt text-primary me-2"></i>Kartal Merkez</li>
+                        <li><i class="fas fa-square text-primary me-2"></i>Kartal Meydanı</li>
+                        <li><i class="fas fa-theater-masks text-primary me-2"></i>Kartal Kültür Merkezi</li>
+                        <li><i class="fas fa-hospital text-primary me-2"></i>Kartal Devlet Hastanesi</li>
+                        <li><i class="fas fa-building text-primary me-2"></i>Kartal Belediyesi</li>
+                    </ul>
+                </div>
+                
+                <div class="info-item">
+                    <h6><i class="fas fa-bus me-2"></i>Ulaşım</h6>
+                    <ul>
+                        <li><i class="fas fa-train text-success me-2"></i>Marmaray</li>
+                        <li><i class="fas fa-subway text-success me-2"></i>Metro</li>
+                        <li><i class="fas fa-bus text-success me-2"></i>Otobüs hatları</li>
+                        <li><i class="fas fa-car text-success me-2"></i>Minibüs hatları</li>
+                        <li><i class="fas fa-road text-success me-2"></i>D100 Karayolu</li>
+                    </ul>
+                </div>
+                
+                <div class="info-item">
+                    <h6><i class="fas fa-chart-line me-2"></i>Ekonomik Faaliyetler</h6>
+                    <ul>
+                        <li><i class="fas fa-industry text-warning me-2"></i>Sanayi bölgesi</li>
+                        <li><i class="fas fa-shopping-cart text-warning me-2"></i>Ticaret merkezi</li>
+                        <li><i class="fas fa-handshake text-warning me-2"></i>Hizmet sektörü</li>
+                        <li><i class="fas fa-graduation-cap text-warning me-2"></i>Eğitim kurumları</li>
+                        <li><i class="fas fa-store text-warning me-2"></i>Perakende ticaret</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="chart-container">
+            <h3 class="mb-4">
+                <i class="fas fa-chart-pie me-2"></i>Kartal Nüfus Dağılımı
+            </h3>
+            <canvas id="kartalChart" width="400" height="200"></canvas>
+        </div>
+
+        <!-- Historical Information -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-history me-2"></i>Tarihsel Gelişim
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-landmark text-primary me-2"></i>Tarihçe</h5>
+                        <p>Kartal, İstanbul'un en eski yerleşim yerlerinden biridir. Bizans döneminden itibaren önemli bir yerleşim merkezi olmuştur. 1947 yılında ilçe statüsü kazanmıştır.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-city text-success me-2"></i>Şehirleşme</h5>
+                        <p>1950'lerden sonra hızlı bir şehirleşme süreci yaşayan Kartal, bugün modern bir ilçe görünümüne sahiptir. Sahil şeridi ve merkez bölgesi önemli gelişim alanlarıdır.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-industry text-info me-2"></i>Sanayi Gelişimi</h5>
+                        <p>Kartal, İstanbul'un önemli sanayi bölgelerinden biridir. Özellikle 1960'lardan sonra sanayi tesislerinin kurulması ile ekonomik gelişim hızlanmıştır.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-users text-warning me-2"></i>Nüfus Artışı</h5>
+                        <p>Son 30 yılda hızlı nüfus artışı yaşayan Kartal, bugün 460 binden fazla nüfusa sahiptir. Bu artış, ilçenin gelişimini ve altyapı ihtiyaçlarını da beraberinde getirmiştir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Development -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-hammer me-2"></i>Güncel Gelişim Projeleri
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-building text-primary me-2"></i>Konut Projeleri</h5>
+                        <p>Kartal'da modern konut projeleri geliştirilmektedir. Özellikle sahil bölgesinde lüks konut projeleri ve sosyal tesisler inşa edilmektedir.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-road text-success me-2"></i>Ulaşım Projeleri</h5>
+                        <p>Metro hatlarının genişletilmesi, yeni otobüs hatları ve yol iyileştirme projeleri ile ulaşım altyapısı güçlendirilmektedir.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-leaf text-info me-2"></i>Çevre Projeleri</h5>
+                        <p>Sahil şeridinin düzenlenmesi, park ve yeşil alan projeleri ile Kartal'ın çevre kalitesi artırılmaktadır.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-graduation-cap text-warning me-2"></i>Eğitim Yatırımları</h5>
+                        <p>Yeni okullar, kültür merkezleri ve eğitim tesisleri ile ilçenin eğitim altyapısı geliştirilmektedir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Commercial Information -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-chart-line me-2"></i>Detaylı Ticari Faaliyet Bilgileri
+            </h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h6><i class="fas fa-store me-2"></i>Perakende Ticaret (2.650 İşletme)</h6>
+                    <ul>
+                        <li><i class="fas fa-shopping-bag text-primary me-2"></i>Giyim Mağazaları: 380</li>
+                        <li><i class="fas fa-mobile-alt text-primary me-2"></i>Elektronik Mağazaları: 150</li>
+                        <li><i class="fas fa-home text-primary me-2"></i>Ev Eşyası: 180</li>
+                        <li><i class="fas fa-tshirt text-primary me-2"></i>Tekstil: 280</li>
+                        <li><i class="fas fa-shoe-prints text-primary me-2"></i>Ayakkabı: 120</li>
+                        <li><i class="fas fa-gem text-primary me-2"></i>Takı & Aksesuar: 85</li>
+                        <li><i class="fas fa-book text-primary me-2"></i>Kitap & Kırtasiye: 75</li>
+                        <li><i class="fas fa-other text-primary me-2"></i>Diğer: 1.380</li>
+                    </ul>
+                </div>
+                
+                <div class="info-item">
+                    <h6><i class="fas fa-industry me-2"></i>Sanayi İşletmeleri (1.450 İşletme)</h6>
+                    <ul>
+                        <li><i class="fas fa-cogs text-warning me-2"></i>Makine İmalatı: 220</li>
+                        <li><i class="fas fa-car text-warning me-2"></i>Otomotiv Yan Sanayi: 280</li>
+                        <li><i class="fas fa-tshirt text-warning me-2"></i>Tekstil Üretimi: 350</li>
+                        <li><i class="fas fa-box text-warning me-2"></i>Ambalaj: 140</li>
+                        <li><i class="fas fa-plug text-warning me-2"></i>Elektrikli Cihazlar: 120</li>
+                        <li><i class="fas fa-paint-brush text-warning me-2"></i>Kimyasal Ürünler: 75</li>
+                        <li><i class="fas fa-other text-warning me-2"></i>Diğer: 265</li>
+                    </ul>
+                </div>
+                
+                <div class="info-item">
+                    <h6><i class="fas fa-utensils me-2"></i>Gıda İşletmeleri (950 İşletme)</h6>
+                    <ul>
+                        <li><i class="fas fa-hamburger text-success me-2"></i>Restoranlar: 320</li>
+                        <li><i class="fas fa-coffee text-success me-2"></i>Kafeler: 180</li>
+                        <li><i class="fas fa-bread-slice text-success me-2"></i>Fırınlar: 75</li>
+                        <li><i class="fas fa-ice-cream text-success me-2"></i>Pastaneler: 60</li>
+                        <li><i class="fas fa-shopping-basket text-success me-2"></i>Marketler: 220</li>
+                        <li><i class="fas fa-wine-bottle text-success me-2"></i>İçecek Satışı: 95</li>
+                    </ul>
+                </div>
+                
+                <div class="info-item">
+                    <h6><i class="fas fa-handshake me-2"></i>Hizmet Sektörü (1.800 İşletme)</h6>
+                    <ul>
+                        <li><i class="fas fa-cut text-info me-2"></i>Kuaför & Güzellik: 150</li>
+                        <li><i class="fas fa-tools text-info me-2"></i>Tamir & Bakım: 280</li>
+                        <li><i class="fas fa-car text-info me-2"></i>Oto Galeri: 35</li>
+                        <li><i class="fas fa-pills text-info me-2"></i>Eczaneler: 32</li>
+                        <li><i class="fas fa-graduation-cap text-info me-2"></i>Özel Kurslar: 70</li>
+                        <li><i class="fas fa-hotel text-info me-2"></i>Konaklama: 20</li>
+                        <li><i class="fas fa-other text-info me-2"></i>Diğer: 1.213</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commercial Areas -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-map-marked-alt me-2"></i>Önemli Ticari Bölgeler
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-shopping-mall text-primary me-2"></i>Kartal Merkez</h5>
+                        <p>İlçenin ana ticari merkezi. Alışveriş merkezleri, bankalar, restoranlar ve çeşitli mağazalar bulunmaktadır. Tarihi Kartal Meydanı çevresinde yoğunlaşmıştır.</p>
+                        <small><strong>İş Yeri Sayısı:</strong> ~2.200</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-industry text-warning me-2"></i>Kartal Sanayi Bölgesi</h5>
+                        <p>Kartal'ın geleneksel sanayi bölgesi. Küçük ve orta ölçekli sanayi işletmeleri, atölyeler ve üretim tesisleri bulunmaktadır.</p>
+                        <small><strong>İş Yeri Sayısı:</strong> ~950</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-umbrella-beach text-info me-2"></i>Sahil Bölgesi</h5>
+                        <p>Kartal sahil şeridinde gelişen ticari bölge. Restoranlar, kafeler, eğlence mekanları ve turistik işletmeler bulunmaktadır.</p>
+                        <small><strong>İş Yeri Sayısı:</strong> ~680</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-road text-success me-2"></i>D100 Karayolu Çevresi</h5>
+                        <p>D100 karayolu boyunca gelişen ticari bölge. Oto galeriler, servis istasyonları, lojistik merkezleri ve büyük mağazalar bulunmaktadır.</p>
+                        <small><strong>İş Yeri Sayısı:</strong> ~520</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mahalle Bazlı Detaylı Veriler -->
+        <div class="content-section">
+            <h3 class="mb-4">
+                <i class="fas fa-map me-2"></i>Mahalle Bazlı Detaylı Veriler
+            </h3>
+            <p class="text-muted mb-4">Kartal'ın 20 mahallesinin nüfus, ticari faaliyet, hızlı ticaret ve kargo verileri</p>
+            
+            <div class="row" id="kartalMahalleler">
+                <!-- Mahalle kartları JavaScript ile doldurulacak -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="mahalle-data.js"></script>
+    <script>
+        // Kartal nüfus dağılımı grafiği
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('kartalChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Erkek', 'Kadın'],
+                    datasets: [{
+                        data: [230000, 231155],
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.8)',
+                            'rgba(255, 99, 132, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 99, 132, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.parsed;
+                                    const percentage = ((value / 461155) * 100).toFixed(1);
+                                    return `${context.label}: ${value.toLocaleString('tr-TR')} (%${percentage})`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Kartal mahalle kartlarını oluştur
+        function createKartalMahalleCards() {
+            const container = document.getElementById('kartalMahalleler');
+            
+            Object.keys(kartalMahalleData).forEach(mahalleAdi => {
+                const data = kartalMahalleData[mahalleAdi];
+                const card = `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card" data-mahalle="${mahalleAdi}">
+                            <h6 class="text-primary mb-3">
+                                <i class="fas fa-map-marker-alt me-2"></i>${mahalleAdi} Mahallesi
+                            </h6>
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="stat-number" style="font-size: 1.2rem; color: #667eea;">${data.nufus.toLocaleString('tr-TR')}</div>
+                                    <small class="text-muted">Nüfus</small>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-number" style="font-size: 1.2rem; color: #28a745;">${data.gida}</div>
+                                    <small class="text-muted">Gıda</small>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-number" style="font-size: 1.2rem; color: #ffc107;">${data.sanayi}</div>
+                                    <small class="text-muted">Sanayi</small>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <div class="d-flex justify-content-between">
+                                    <span class="badge bg-primary">Perakende: ${data.perakende}</span>
+                                    <span class="badge bg-info">Hizmet: ${data.hizmet}</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-top">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <div class="stat-number hizli-ticaret" style="font-size: 1rem; color: #dc3545;">${data.hizliTicaret}</div>
+                                        <small class="text-muted">Hızlı Ticaret</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-number kargo" style="font-size: 1rem; color: #6f42c1;">${data.kargo}</div>
+                                        <small class="text-muted">Kargo</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-number yuzolcumu" style="font-size: 1rem; color: #20c997;">${data.yuzolcumu}</div>
+                                        <small class="text-muted">Yüzölçümü</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // Sayfa yüklendiğinde mahalle kartlarını oluştur
+        document.addEventListener('DOMContentLoaded', function() {
+            createKartalMahalleCards();
+        });
+    </script>
+</body>
+</html> 
